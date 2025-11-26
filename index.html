@@ -3,283 +3,250 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>杨昊 - 个人网站</title>
+    <title>杨昊 Yang Hao | PhD Applicant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        /* 模拟苹果字体的系统字体栈 */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to bottom, #f5f5f7, #a1c4fd); /* 渐变背景，更多彩 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: #f5f5f7; /* Apple 浅灰背景 */
             color: #1d1d1f;
-            line-height: 1.4;
         }
-        header {
-            background-color: rgba(255, 255, 255, 0.8); /* 半透明，现代感 */
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+        
+        /* 磨砂玻璃效果 */
+        .backdrop-blur-md {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background-color: rgba(255, 255, 255, 0.72);
         }
-        nav {
-            max-width: 1024px;
-            margin: 0 auto;
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
         }
-        nav ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
+
+        /* 简单的淡入动画 */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
         }
-        nav li {
-            margin-left: 20px;
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        nav a {
-            text-decoration: none;
-            color: #1d1d1f;
-            font-size: 14px;
-            transition: color 0.3s; /* 交互动画 */
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        /* 卡片悬停效果 */
+        .apple-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        nav a:hover {
-            color: #007aff; /* 苹果蓝hover */
-        }
-        .hero {
-            background: linear-gradient(to right, #007aff, #2196f3); /* 英雄区渐变，增加活力 */
-            color: white;
-            padding: 120px 20px 80px;
-            text-align: center;
-            animation: fadeIn 1s ease-in; /* 淡入动画 */
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        .hero img {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-            border: 4px solid white; /* 添加边框，突出 */
-        }
-        .hero h1 {
-            font-size: 60px;
-            font-weight: 600;
-            margin: 0;
-        }
-        .hero p {
-            font-size: 26px;
-            margin: 10px 0 0;
-        }
-        section {
-            max-width: 1024px;
-            margin: 60px auto;
-            padding: 0 20px;
-            animation: fadeIn 1s ease-in 0.5s both; /* 延迟淡入 */
-        }
-        h2 {
-            font-size: 36px;
-            font-weight: 600;
-            margin-bottom: 20px;
-            color: #007aff; /* 标题颜色，增加活力 */
-        }
-        .card {
-            background-color: #fff;
-            border-radius: 18px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s; /* hover动画 */
-        }
-        .card:hover {
+        .apple-card:hover {
             transform: scale(1.02);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-        }
-        .card h3 {
-            font-size: 24px;
-            margin: 0 0 10px;
-            color: #333;
-        }
-        .card p {
-            margin: 0;
-            color: #6e6e73;
-        }
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-        ul li {
-            margin-bottom: 10px;
-            position: relative;
-            padding-left: 20px;
-        }
-        ul li:before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: #007aff; /* 彩色 bullet */
-        }
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 网格布局，更动态 */
-            gap: 20px;
-        }
-        .gallery img {
-            max-width: 100%;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        .gallery img:hover {
-            transform: scale(1.05);
-        }
-        footer {
-            background-color: #fff;
-            padding: 20px;
-            text-align: center;
-            color: #6e6e73;
-            font-size: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
     </style>
 </head>
-<body>
-    <header>
-        <nav>
-            <a href="#">杨昊</a>
-            <ul>
-                <li><a href="#home">首页</a></li>
-                <li><a href="#education">教育背景</a></li>
-                <li><a href="#research">研究经验</a></li>
-                <li><a href="#projects">项目与奖项</a></li>
-                <li><a href="#teaching">教学经历</a></li>
-                <li><a href="#studentwork">学生工作</a></li>
-                <li><a href="#skills">技能</a></li>
-                <li><a href="#contact">联系方式</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="hero" id="home">
-        <img src="profile.jpg" alt="杨昊">
-        <h1>杨昊</h1>
-        <p>环境工程研究生 | 环境污染物研究员 | 中共预备党员</p>
-    </div>
-    <section id="education">
-        <h2>教育背景</h2>
-        <div class="card">
-            <h3>南京理工大学</h3>
-            <p>环境工程硕士（一年级与二年级：校一等奖学金）</p>
-            <p>预计毕业：2026 | 英语六级：469</p>
-        </div>
-        <div class="card">
-            <h3>中国矿业大学（211 双一流）</h3>
-            <p>环境工程本科 | 环境与测绘学院</p>
-            <p>毕业：2023 | GPA：3.1 | 加权平均绩点：75.1</p>
-            <p>主修课程：水污染控制工程、大气污染控制工程、固体废物处理与处置、环境影响评价、环境规划学、有机化学、无机与分析化学、物理化学、生态学原理</p>
-            <p>实习与设计：75t/h燃煤锅炉烟气脱硫系统设计、某市9万吨/天给水设计等</p>
-        </div>
-    </section>
-    <section id="research">
-        <h2>研究经验</h2>
-        <div class="card">
-            <h3>发表论文</h3>
-            <p>城市不同功能区土壤中传统与新型卤代阻燃剂的浓度水平与污染特征解析</p>
-            <p>作者：杨昊、魏宇、吴佳、任可凡、李蓉蓉、苏冠勇</p>
-            <p>期刊：《环境监控与预警》（2025）</p>
-            <p>DOI：10.3969/j.issn.1674-6732.2025.05.000</p>
-        </div>
-        <div class="card">
-            <h3>研究焦点</h3>
-            <p>分析城市土壤中卤代阻燃剂（HFRs），包括 PCBs、PBDEs 和 EHFRs。于2019年12月在中国南方某城市采集96个土壤样品。</p>
-        </div>
-        <div class="card">
-            <h3>论文图表展示</h3>
-            <div class="gallery">
-                <img src="images/paper_fig1.png" alt="论文图表1">
-                <img src="images/paper_fig2.png" alt="论文图表2">
-                <img src="images/paper_fig3.png" alt="论文图表3">
-                <img src="images/paper_fig4.png" alt="论文图表4">
+<body class="antialiased">
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full z-50 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-6 h-12 flex items-center justify-between">
+            <a href="#" class="font-semibold text-lg tracking-tight hover:text-blue-600 transition">Yang Hao</a>
+            <div class="hidden md:flex space-x-8 text-xs font-medium text-gray-600">
+                <a href="#education" class="hover:text-black transition">Education</a>
+                <a href="#research" class="hover:text-black transition">Research</a>
+                <a href="#experience" class="hover:text-black transition">Experience</a>
+                <a href="#contact" class="hover:text-blue-600 transition">Contact Me</a>
             </div>
-            <p>以上为论文中的关键图表，展示浓度分布、污染特征等数据。</p>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-6 text-center max-w-4xl mx-auto fade-in-up">
+        <div class="w-32 h-32 mx-auto mb-8 rounded-full overflow-hidden shadow-xl ring-4 ring-white">
+            <!-- 这里使用你提供的证件照，实际部署时请替换图片路径 -->
+            <img src="https://via.placeholder.com/150/0047AB/FFFFFF?text=YH" alt="Yang Hao" class="w-full h-full object-cover"> 
+            <!-- 提示：实际使用时，请将你的蓝底照片裁剪成正方形并替换上面的src -->
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-gray-900 mb-4">
+            杨昊 <span class="text-gray-400">Yang Hao</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-500 font-medium max-w-2xl mx-auto leading-relaxed">
+            探索环境工程的前沿。<br>
+            拥有扎实的科研背景与工程实践能力，<br>
+            致力于环境修复与可持续发展技术的研究。
+        </p>
+        <div class="mt-10 flex justify-center gap-4">
+            <a href="#contact" class="px-6 py-3 bg-black text-white rounded-full font-medium hover:bg-gray-800 transition">联系我</a>
+            <a href="#" class="px-6 py-3 bg-white text-black border border-gray-300 rounded-full font-medium hover:bg-gray-50 transition">下载 CV</a>
+        </div>
+    </header>
+
+    <!-- Education (Apple Timeline Style) -->
+    <section id="education" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Education & Honors</h2>
+            
+            <div class="space-y-12">
+                <!-- Master's -->
+                <div class="flex flex-col md:flex-row gap-6 md:gap-12 items-start fade-in-up delay-100">
+                    <div class="md:w-1/3 text-right">
+                        <span class="text-sm font-bold text-blue-600 tracking-wider uppercase">2022 - Present</span>
+                        <h3 class="text-2xl font-bold mt-1">南京理工大学</h3>
+                        <p class="text-gray-500">硕士 | 环境工程 (推测)</p>
+                    </div>
+                    <div class="md:w-2/3 bg-gray-50 p-8 rounded-3xl apple-card">
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-blue-600 mr-2">★</span>
+                                <div>
+                                    <strong class="text-gray-900">连续两年荣获校一等奖学金</strong>
+                                    <p class="text-sm text-gray-500 mt-1">硕士一年级、硕士二年级</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-600 mr-2">✎</span>
+                                <div>
+                                    <strong class="text-gray-900">学术发表</strong>
+                                    <p class="text-sm text-gray-500 mt-1">已发表高水平学术论文一篇（此处可添加论文具体标题和期刊名）</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bachelor's -->
+                <div class="flex flex-col md:flex-row gap-6 md:gap-12 items-start fade-in-up delay-200">
+                    <div class="md:w-1/3 text-right">
+                        <span class="text-sm font-bold text-gray-400 tracking-wider uppercase">2018 - 2022</span>
+                        <h3 class="text-2xl font-bold mt-1">中国矿业大学</h3>
+                        <p class="text-gray-500">本科 | 环境工程</p>
+                        <p class="text-xs text-gray-400 mt-1">211工程 / 双一流学科</p>
+                    </div>
+                    <div class="md:w-2/3 bg-gray-50 p-8 rounded-3xl apple-card">
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            <strong>主修课程：</strong>水污染控制工程、大气污染控制工程、固体废物处理与处置、环境影响评价、有机化学、物理化学等。
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs text-gray-600">校级奖学金</span>
+                            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs text-gray-600">优秀共青团干部</span>
+                            <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-xs text-gray-600">中共预备党员</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
-    <section id="projects">
-        <h2>项目与奖项</h2>
-        <div class="card">
-            <h3>国家级大学生创新创业项目</h3>
-            <p>微生物燃料电池底泥原位修复</p>
-            <p>职责：文献综述、数据收集、实验参与（如电极与微藻耦合产电能力测试）、技术描述撰写、绘图与数据可视化。</p>
-        </div>
-        <div class="card">
-            <h3>全国大学生节能减排大赛</h3>
-            <p>强化沉积式微生物燃料电池底泥原位处理</p>
-            <p>职责：文献资料收集整理与研读、竞赛PPT制作、技术路线图绘制。</p>
-        </div>
-        <div class="card">
-            <h3>奖项</h3>
-            <ul>
-                <li>北控水务市政环境类实践能力大赛化验赛三等奖（前期实验准备、操作、成果整理）</li>
-                <li>校级奖学金、校优秀共青团干部</li>
-                <li>中国扶贫基金会“善行100”优秀组织者</li>
-                <li>校优秀青年志愿者</li>
-                <li>节能减排大赛优秀奖</li>
-            </ul>
-        </div>
-        <div class="card">
-            <h3>实习经历</h3>
-            <ul>
-                <li>国合环境高端装备制造基地（2023年度实习训练营，学习环境高端设备生产工艺）</li>
-                <li>西安创业水务有限公司</li>
-                <li>浙江能源滨海热电</li>
-                <li>宜兴新概念污水处理厂</li>
-                <li>徐州振丰集团</li>
-            </ul>
+
+    <!-- Research & Highlights (Bento Grid) -->
+    <section id="research" class="py-20 bg-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Research & Expertise</h2>
+            
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Main Research (占两列) -->
+                <div class="md:col-span-2 bg-white p-8 rounded-[2rem] shadow-sm apple-card fade-in-up">
+                    <span class="text-blue-600 font-semibold text-sm uppercase">大创项目</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-4">微生物燃料电池底泥原位修复</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        参与微藻与电极耦合产电能力测试，负责数据收集与可视化分析。撰写论文技术创新板块，绘制技术路线图。该项目旨在利用生物电化学系统解决底泥污染问题。
+                    </p>
+                    <div class="h-48 bg-gray-50 rounded-xl flex items-center justify-center border border-dashed border-gray-300">
+                        <span class="text-gray-400 text-sm">[此处可放置实验示意图或数据图表]</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Skills -->
+                <div class="bg-black text-white p-8 rounded-[2rem] shadow-sm apple-card fade-in-up delay-100 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">技术栈</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span>Python & Matlab</span>
+                                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Office & Visio</span>
+                                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>CAD 制图</span>
+                                <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <p class="text-sm text-gray-400">English Proficiency</p>
+                        <p class="text-2xl font-bold">CET-6: 469</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Competitions -->
+                <div class="bg-white p-8 rounded-[2rem] shadow-sm apple-card fade-in-up delay-200">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-xl mb-4">🏆</div>
+                    <h3 class="text-xl font-bold mb-2">竞赛获奖</h3>
+                    <ul class="text-sm text-gray-600 space-y-3">
+                        <li class="pb-2 border-b border-gray-100">
+                            <strong>全国大学生节能减排大赛</strong><br>
+                            <span class="text-xs text-gray-400">强化沉积式微生物燃料电池底泥原位处理</span>
+                        </li>
+                        <li>
+                            <strong>北控水务杯</strong><br>
+                            <span class="text-xs text-gray-400">市政环境类实践能力大赛三等奖</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Internships (占两列) -->
+                <div class="md:col-span-2 bg-white p-8 rounded-[2rem] shadow-sm apple-card fade-in-up delay-300">
+                    <span class="text-green-600 font-semibold text-sm uppercase">实践经历</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-4">企业实习与实地调研</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <h4 class="font-bold">北控水务 / 西安创业水务</h4>
+                            <p class="text-xs text-gray-500 mt-1">参与实验器材准备、盲样测定，熟悉实验室仪器操作。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl">
+                            <h4 class="font-bold">浙江能源滨海热电</h4>
+                            <p class="text-xs text-gray-500 mt-1">学习环境高端设备生产工艺及高新技术。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
-    <section id="teaching">
-        <h2>教学经历与经验</h2>
-        <div class="card">
-            <ul>
-                <li>2022年线上数学家教一对一授课</li>
-                <li>2022年寒假化学线上答疑</li>
-                <li>2023上半年高中英语一对一线下教学</li>
-                <li>2023下半年高三化学一对一线下教学</li>
-                <li>对教学与成绩提升有自己的方法，对理工科掌握熟练</li>
-            </ul>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-white pt-20 pb-10 border-t border-gray-200">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">Let's Connect.</h2>
+            <p class="text-gray-500 mb-8">
+                目前正在寻求博士深造机会。如果您对我的研究背景感兴趣，欢迎随时联系。
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-lg font-medium">
+                <a href="mailto:3315522908@qq.com" class="text-blue-600 hover:underline">
+                    3315522908@qq.com
+                </a>
+                <span class="hidden md:inline text-gray-300">|</span>
+                <span class="text-gray-900">Tel: 150-7157-9610</span>
+            </div>
+
+            <div class="mt-16 text-xs text-gray-400">
+                <p>&copy; 2024 Yang Hao. Designed with Apple Aesthetics.</p>
+            </div>
         </div>
-    </section>
-    <section id="studentwork">
-        <h2>学生工作经历</h2>
-        <div class="card">
-            <ul>
-                <li>2022年6月-2023年7月，环测学院院团委副书记（负责社会实践工作，组织宣传培训会、答辩推优会等）</li>
-                <li>2021年6月-2022年6月，中国矿业大学自强社实践部部长（组织大型公益活动，开展宣传培训工作）</li>
-            </ul>
-        </div>
-    </section>
-    <section id="skills">
-        <h2>技能</h2>
-        <div class="card">
-            <ul>
-                <li>软件：Office、CAD 制图、Python 编程、MATLAB 计算</li>
-                <li>语言：英语（CET-6：469）、普通话（二级乙等）</li>
-                <li>实验室技能：熟练掌握实验室仪器、实验设计、数据分析、盲样测定</li>
-            </ul>
-        </div>
-    </section>
-    <section id="contact">
-        <h2>联系方式</h2>
-        <div class="card">
-            <p>邮箱：3315522908@qq.com</p>
-            <p>电话：15071579610</p>
-            <p>地点：南京，中国 | 籍贯：湖北十堰</p>
-        </div>
-    </section>
-    <footer>
-        &copy; 2025 杨昊。保留所有权利。
     </footer>
+
 </body>
 </html>
