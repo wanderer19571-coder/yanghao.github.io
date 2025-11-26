@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨昊 - 个人网站</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.4;
+        }
+        header {
+            background-color: #fff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+        }
+        nav {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav li {
+            margin-left: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-size: 14px;
+        }
+        .hero {
+            background-color: #fff;
+            padding: 100px 20px 60px;
+            text-align: center;
+        }
+        .hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 600;
+            margin: 0;
+        }
+        .hero p {
+            font-size: 24px;
+            color: #6e6e73;
+            margin: 10px 0 0;
+        }
+        section {
+            max-width: 1024px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            font-size: 24px;
+            margin: 0 0 10px;
+        }
+        .card p {
+            margin: 0;
+            color: #6e6e73;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        ul li {
+            margin-bottom: 10px;
+        }
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .gallery img {
+            max-width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        footer {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            color: #6e6e73;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#">杨昊</a>
+            <ul>
+                <li><a href="#home">首页</a></li>
+                <li><a href="#education">教育背景</a></li>
+                <li><a href="#research">研究经验</a></li>
+                <li><a href="#projects">项目与奖项</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="hero" id="home">
+        <img src="profile.jpg" alt="杨昊">
+        <h1>杨昊</h1>
+        <p>环境工程研究生 | 环境污染物研究员</p>
+    </div>
+    <section id="education">
+        <h2>教育背景</h2>
+        <div class="card">
+            <h3>南京理工大学</h3>
+            <p>环境工程硕士（一年级与二年级：校一等奖学金）</p>
+            <p>预计毕业：2026</p>
+        </div>
+        <div class="card">
+            <h3>中国矿业大学</h3>
+            <p>环境工程本科（211工程大学）</p>
+            <p>毕业：2023 | GPA：3.1</p>
+            <p>主修课程：水污染控制工程、大气污染控制工程、固体废物处理与处置、环境影响评价、环境规划学</p>
+        </div>
+    </section>
+    <section id="research">
+        <h2>研究经验</h2>
+        <div class="card">
+            <h3>发表论文</h3>
+            <p>城市不同功能区土壤中传统与新型卤代阻燃剂的浓度水平与污染特征解析</p>
+            <p>作者：杨昊、魏宇、吴佳、任可凡、李蓉蓉、苏冠勇</p>
+            <p>期刊：《环境监控与预警》（2025）</p>
+            <p>DOI：10.3969/j.issn.1674-6732.2025.05.000</p>
+        </div>
+        <div class="card">
+            <h3>研究焦点</h3>
+            <p>分析城市土壤中卤代阻燃剂（HFRs），包括 PCBs、PBDEs 和 EHFRs。于2019年12月在中国南方某城市采集96个土壤样品。</p>
+        </div>
+        <div class="card">
+            <h3>论文图表展示</h3>
+            <div class="gallery">
+                <img src="images/paper_fig1.png" alt="论文图表1">
+                <img src="images/paper_fig2.png" alt="论文图表2">
+                <img src="images/paper_fig3.png" alt="论文图表3">
+                <img src="images/paper_fig4.png" alt="论文图表4">
+            </div>
+            <p>以上为论文中的关键图表，展示浓度分布、污染特征等数据。</p>
+        </div>
+    </section>
+    <section id="projects">
+        <h2>项目与奖项</h2>
+        <div class="card">
+            <h3>国家级大学生创新创业项目</h3>
+            <p>微生物燃料电池底泥原位修复</p>
+            <p>职责：文献综述、数据收集、实验参与（如电极与微藻耦合）、技术描述撰写。</p>
+        </div>
+        <div class="card">
+            <h3>奖项</h3>
+            <ul>
+                <li>北控水务市政环境类实践大赛化验赛三等奖</li>
+                <li>校级奖学金</li>
+                <li>校优秀共青团干部</li>
+                <li>校优秀青年志愿者</li>
+                <li>节能减排大赛优秀奖</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>实习经历</h3>
+            <ul>
+                <li>国合环境高端装备制造基地（2023）</li>
+                <li>西安创业水务有限公司</li>
+                <li>浙江能源滨海热电</li>
+                <li>宜兴新概念污水处理厂</li>
+                <li>徐州振丰集团</li>
+            </ul>
+        </div>
+    </section>
+    <section id="skills">
+        <h2>技能</h2>
+        <div class="card">
+            <ul>
+                <li>软件：Office、CAD 制图、Python 编程、MATLAB 计算</li>
+                <li>语言：英语（CET-6：469）、普通话（二级乙等）</li>
+                <li>实验室技能：熟练掌握实验室仪器、实验设计、数据分析</li>
+            </ul>
+        </div>
+    </section>
+    <section id="contact">
+        <h2>联系方式</h2>
+        <div class="card">
+            <p>邮箱：3315522908@qq.com</p>
+            <p>电话：15071579610</p>
+            <p>地点：南京，中国</p>
+        </div>
+    </section>
+    <footer>
+        &copy; 2025 杨昊。保留所有权利。
+    </footer>
+</body>
+</html>
